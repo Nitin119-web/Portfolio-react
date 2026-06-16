@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+body{
+  font-family: "poppins", sans-serif;
+}
+h1, h2{
+  font-family: "Roboto", sans-serif;
+}
+@layer utilities{
+  .gradient{
+    /* background: linear-gradient(-45deg, #302b63, #00bf8f, #1cd8d2); */
+    background-color: black;
+  }
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  40% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-shine {
+  animation: shine 3.5s infinite ease-in-out;
+}
+
+/* Lenis smooth scroll styling */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+
+@keyframes circuit-flow {
+  0% {
+    stroke-dashoffset: 200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-circuit {
+  animation: circuit-flow 6s linear infinite;
+}
+
+.animate-circuit-reverse {
+  animation: circuit-flow 6s linear infinite reverse;
+}
